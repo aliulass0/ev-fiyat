@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ev Fiyatı Tahmini</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px;
+      font-family: "Segoe UI", system-ui, sans-serif; color: #14263d;
+      /* mimari plan kağıdı görünümü */
+      background-color: #edf2f7; background-size: 28px 28px;
+      background-image: linear-gradient(#d5e0ec 1px, transparent 1px),
+                        linear-gradient(90deg, #d5e0ec 1px, transparent 1px);
+    }
+    main { width: 100%; max-width: 440px; background: #fff; border: 3px solid #14263d; padding: 28px; }
+    h1 { margin: 0 0 6px; font-size: 1.7rem; }
+    p { line-height: 1.5; }
+    label { display: block; margin: 16px 0 6px; font-weight: 600; }
+    input { width: 100%; padding: 12px; font: inherit; border: 1px solid #8a9bb0; border-radius: 4px; }
+    .iki { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    button {
+      width: 100%; margin-top: 20px; padding: 14px; font: inherit; font-weight: 700;
+      color: #fff; background: #1f5fbf; border: 0; border-radius: 4px; cursor: pointer;
+    }
+    button:hover { background: #174a97; }
+    input:focus-visible, button:focus-visible { outline: 3px solid #f2a900; outline-offset: 1px; }
+    .sonuc { margin-top: 24px; text-align: center; border-top: 2px dashed #1f5fbf; padding-top: 12px; }
+    .fiyat { font-size: 2.3rem; font-weight: 800; margin: 4px 0; }
+    .hata { margin-top: 18px; padding: 12px; background: #fdecea; color: #8c1d18; border-radius: 4px; }
+    footer { margin-top: 24px; font-size: .78rem; color: #56677d; text-align: center; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Evin kaç lira eder?</h1>
+  <p>Alanı yazın, makine öğrenmesi modeli tahmini fiyatı hesaplasın.</p>
+
+  <form method="post">
+    <label for="m2">Evin alanı (m²)</label>
+    <input id="m2" name="m2" inputmode="decimal" placeholder="Örn. 120" value="{{ form.m2 }}" autofocus>
+    <div class="iki">
+      <div>
+        <label for="oda">Oda sayısı</label>
+        <input id="oda" name="oda" inputmode="numeric" placeholder="İsteğe bağlı" value="{{ form.oda }}">
+      </div>
+      <div>
+        <label for="yas">Bina yaşı</label>
+        <input id="yas" name="yas" inputmode="numeric" placeholder="İsteğe bağlı" value="{{ form.yas }}">
+      </div>
+    </div>
+    <button type="submit">Fiyatı hesapla</button>
+  </form>
+
+  {% if hata %}<div class="hata" role="alert">{{ hata }}</div>{% endif %}
+
+  {% if sonuc %}
+  <div class="sonuc" aria-live="polite">
+    <div>Tahmini fiyat</div>
+    <div class="fiyat">{{ sonuc.fiyat }} TL</div>
+    <div>{{ sonuc.m2 }} m², {{ sonuc.oda }} oda, {{ sonuc.yas }} yaşında bina</div>
+  </div>
+  {% endif %}
+
+  <footer>
+    Model: {{ model_adi }}, test R² skoru: {{ r2 }}<br>
+    Temsili veri setiyle eğitilmiştir.
+  </footer>
+</main>
+</body>
+</html>
